@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TubaChristmas Set List</title>
+<style>
+  :root{
+    --red:#7a1420; --red2:#a3202f; --gold:#e0b24a; --ink:#1d1d1f;
+    --bg:#f6f3ee; --card:#fff; --muted:#6b6b70; --line:#e4dfd6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --card:#1f1f21; --ink:#f2f2f2; --muted:#a0a0a6; --line:#2e2e31; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+
+  /* ---------- Set list ---------- */
+  header{
+    position:sticky;top:0;z-index:5;
+    background:var(--red);color:#fff;
+    padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));
+  }
+  header h1{margin:0 0 10px;font-size:1.3rem;letter-spacing:.01em}
+  header h1 span{color:var(--gold)}
+  .parts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .parts::-webkit-scrollbar{display:none}
+  .parts button{
+    flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;
+    padding:7px 14px;border-radius:999px;font-size:.92rem;font-weight:600;
+  }
+  .parts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3a2400}
+
+  main{
+    max-width:760px;margin:0 auto;
+    padding:12px max(12px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  }
+  ol.songs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  @media (orientation:landscape) and (min-width:600px){ ol.songs{grid-template-columns:1fr 1fr} }
+  .songs button{
+    width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  }
+  .num{
+    flex:0 0 36px;height:36px;border-radius:8px;display:grid;place-items:center;
+    background:var(--red);color:#fff;font-weight:700;
+  }
+  .title{flex:1;font-weight:600}
+  .tag{font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .tag.yes{background:#e3f3e6;color:#1d6b2c}
+  .tag.no{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .empty{color:var(--muted);text-align:center;padding:40px 0}
+
+  /* ---------- Viewer ---------- */
+  #viewer{
+    position:fixed;inset:0;z-index:10;background:#2a2a2c;display:none;flex-direction:column;
+  }
+  #viewer.open{display:flex}
+  .vbar{
+    display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;
+    padding:calc(env(safe-area-inset-top) + 6px) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));
+  }
+  .vbar button{background:transparent;border:0;color:#fff;min-width:44px;height:44px;border-radius:10px;font-size:1.25rem}
+  .vbar button:active{background:rgba(255,255,255,.15)}
+  .vbar button:disabled{opacity:.3}
+  .vtitle{flex:1;min-width:0;text-align:center;line-height:1.15}
+  .vtitle b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vtitle small{color:var(--gold);font-weight:600}
+  #awake[aria-pressed="true"]{background:var(--gold);color:#3a2400}
+  .note{background:#fff4d6;color:#5a4300;font-size:.85rem;padding:6px 12px;text-align:center}
+  .note:empty{display:none}
+  .pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+  .pages img{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto 8px;background:#fff}
+  /* Landscape phones: page fills the width; scroll down through the music */
+  @media (orientation:landscape) and (max-height:500px){
+    .vbar{padding-top:4px;padding-bottom:4px}
+    .vbar button{height:38px}
+    .vtitle small{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tuba<span>Christmas</span> Set List</h1>
+  <div class="parts" id="parts" role="group" aria-label="Choose your part"></div>
+</header>
+<main>
+  <ol class="songs" id="songs"></ol>
+</main>
+
+<section id="viewer" aria-modal="true" role="dialog">
+  <div class="vbar">
+    <button id="back" aria-label="Back to set list">✕</button>
+    <button id="prev" aria-label="Previous song">‹</button>
+    <div class="vtitle"><b id="vtitle"></b><small id="vpart"></small></div>
+    <button id="next" aria-label="Next song">›</button>
+    <button id="awake" aria-pressed="false" aria-label="Keep screen on" title="Keep screen on">☀</button>
+  </div>
+  <div class="note" id="vnote"></div>
+  <div class="pages" id="pages"></div>
+</section>
+
+<script>
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+let data, part, current = -1, wakeLock = null;
+const $ = id => document.getElementById(id);
+
+async function init(){
+  try{
+    data = await (await fetch('songs.json', {cache:'no-cache'})).json();
+  }catch(e){
+    $('songs').innerHTML = '<li class="empty">Couldn\'t load songs.json</li>'; return;
+  }
+  const params = new URLSearchParams(location.hash.slice(1));
+  part = params.get('part') || store.get('part') || data.parts[0].id;
+  renderParts(); renderList();
+  const n = params.get('song');
+  if(n){ const i = data.songs.findIndex(s => String(s.number) === n); if(i >= 0) open(i, false); }
+}
+
+function renderParts(){
+  $('parts').innerHTML = '';
+  data.parts.forEach(p => {
+    const b = document.createElement('button');
+    b.textContent = p.label;
+    b.setAttribute('aria-pressed', p.id === part);
+    b.onclick = () => { part = p.id; store.set('part', part); renderParts(); renderList(); };
+    $('parts').appendChild(b);
+  });
+}
+
+function renderList(){
+  const ol = $('songs'); ol.innerHTML = '';
+  if(!data.songs.length){ ol.innerHTML = '<li class="empty">No songs yet</li>'; return; }
+  data.songs.forEach((s,i) => {
+    const has = (s.pages[part] || []).length > 0;
+    const li = document.createElement('li');
+    li.innerHTML = `<button><span class="num">${s.number}</span><span class="title"></span>
+      <span class="tag ${has?'yes':'no'}">${has?'Fingerings':'Original'}</span></button>`;
+    li.querySelector('.title').textContent = s.title;
+    li.querySelector('button').onclick = () => open(i);
+    ol.appendChild(li);
+  });
+}
+
+function partLabel(id){ return (data.parts.find(p => p.id === id) || {}).label || id; }
+
+function open(i, push = true){
+  current = i;
+  const s = data.songs[i];
+  const mine = s.pages[part] || [];
+  const imgs = mine.length ? mine : (s.pages.original || []);
+  $('vtitle').textContent = `${s.number}. ${s.title}`;
+  $('vpart').textContent = partLabel(part);
+  $('vnote').textContent = mine.length ? '' : `No ${partLabel(part)} fingerings yet. Showing the original page.`;
+  const box = $('pages'); box.innerHTML = '';
+  imgs.forEach((src,k) => {
+    const im = new Image();
+    im.src = src; im.alt = `${s.title}, page ${k+1}`; im.decoding = 'async';
+    box.appendChild(im);
+  });
+  box.scrollTop = 0;
+  $('prev').disabled = i === 0;
+  $('next').disabled = i === data.songs.length - 1;
+  $('viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const hash = `#song=${s.number}&part=${part}`;
+  if(push) history.pushState({song:i}, '', hash); else history.replaceState({song:i}, '', hash);
+}
+
+function close(push = true){
+  $('viewer').classList.remove('open');
+  document.body.style.overflow = '';
+  current = -1;
+  if(push) history.pushState({}, '', location.pathname);
+}
+
+$('back').onclick = () => close();
+$('prev').onclick = () => current > 0 && open(current - 1);
+$('next').onclick = () => current < data.songs.length - 1 && open(current + 1);
+window.addEventListener('popstate', () => {
+  const n = new URLSearchParams(location.hash.slice(1)).get('song');
+  const i = n ? data.songs.findIndex(s => String(s.number) === n) : -1;
+  i >= 0 ? open(i, false) : close(false);
+});
+document.addEventListener('keydown', e => {
+  if(current < 0) return;
+  if(e.key === 'ArrowRight') $('next').click();
+  if(e.key === 'ArrowLeft') $('prev').click();
+  if(e.key === 'Escape') close();
+});
+
+/* Keep the screen from dimming while you play */
+$('awake').onclick = async () => {
+  if(!('wakeLock' in navigator)){ alertNote('This browser can\'t keep the screen on.'); return; }
+  if(wakeLock){ await wakeLock.release(); wakeLock = null; $('awake').setAttribute('aria-pressed','false'); return; }
+  try{
+    wakeLock = await navigator.wakeLock.request('screen');
+    $('awake').setAttribute('aria-pressed','true');
+    wakeLock.addEventListener('release', () => { wakeLock = null; $('awake').setAttribute('aria-pressed','false'); });
+  }catch(e){ alertNote('Couldn\'t keep the screen on.'); }
+};
+function alertNote(msg){ const n = $('vnote'); const old = n.textContent; n.textContent = msg; setTimeout(() => n.textContent = old, 2500); }
+
+init();
+</script>
+</body>
+</html>

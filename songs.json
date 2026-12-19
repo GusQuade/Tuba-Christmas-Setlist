@@ -1,0 +1,19 @@
+{
+  "event": "TubaChristmas",
+  "parts": [
+    { "id": "euph1", "label": "Euph 1" },
+    { "id": "euph2", "label": "Euph 2" },
+    { "id": "tuba1", "label": "Tuba 1" },
+    { "id": "tuba2", "label": "Tuba 2" }
+  ],
+  "songs": [
+    {
+      "number": 1,
+      "title": "Adeste Fideles",
+      "pages": {
+        "original": ["music/01-adeste-fideles/original.jpg"],
+        "euph2": ["music/01-adeste-fideles/euph2.jpg"]
+      }
+    }
+  ]
+}

@@ -1,18 +1,134 @@
 {
   "event": "TubaChristmas",
   "parts": [
-    { "id": "euph1", "label": "Euph 1" },
-    { "id": "euph2", "label": "Euph 2" },
-    { "id": "tuba1", "label": "Tuba 1" },
-    { "id": "tuba2", "label": "Tuba 2" }
+    {
+      "id": "euph1",
+      "label": "Euph 1"
+    },
+    {
+      "id": "euph2",
+      "label": "Euph 2"
+    },
+    {
+      "id": "tuba1",
+      "label": "Tuba 1"
+    },
+    {
+      "id": "tuba2",
+      "label": "Tuba 2"
+    }
   ],
   "songs": [
     {
       "number": 1,
       "title": "Adeste Fideles",
       "pages": {
-        "original": ["music/01-adeste-fideles/original.jpg"],
-        "euph2": ["music/01-adeste-fideles/euph2.jpg"]
+        "original": [
+          "music/01-adeste-fideles/original.jpg"
+        ],
+        "euph2": [
+          "music/01-adeste-fideles/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Deck the Halls",
+      "pages": {
+        "original": [
+          "music/02-deck-the-halls/original.jpg"
+        ],
+        "euph2": [
+          "music/02-deck-the-halls/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "God Rest Ye Merry, Gentlemen",
+      "pages": {
+        "original": [
+          "music/03-god-rest-ye/original.jpg"
+        ],
+        "euph2": [
+          "music/03-god-rest-ye/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Joy to the World",
+      "pages": {
+        "original": [
+          "music/04-joy-to-the-world/original.jpg"
+        ],
+        "euph2": [
+          "music/04-joy-to-the-world/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Angels We Have Heard on High",
+      "pages": {
+        "original": [
+          "music/05-angels-we-have-heard/original.jpg"
+        ],
+        "euph2": [
+          "music/05-angels-we-have-heard/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "We Three Kings",
+      "pages": {
+        "original": [
+          "music/06-we-three-kings/original.jpg"
+        ],
+        "euph2": [
+          "music/06-we-three-kings/euph2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "title": "Hark! The Herald Angels Sing",
+      "pages": {
+        "original": [
+          "music/07-hark-the-herald/original-1.jpg",
+          "music/07-hark-the-herald/original-2.jpg"
+        ],
+        "euph2": [
+          "music/07-hark-the-herald/euph2-1.jpg",
+          "music/07-hark-the-herald/euph2-2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "title": "Jingle Bells (Euph 2 part)",
+      "pages": {
+        "original": [
+          "music/08-jingle-bells/original-1.jpg",
+          "music/08-jingle-bells/original-2.jpg"
+        ],
+        "euph2": [
+          "music/08-jingle-bells/euph2-1.jpg",
+          "music/08-jingle-bells/euph2-2.jpg"
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "title": "Silent Night",
+      "pages": {
+        "original": [
+          "music/09-silent-night/original.jpg"
+        ],
+        "euph2": [
+          "music/09-silent-night/euph2.jpg"
+        ]
       }
     }
   ]

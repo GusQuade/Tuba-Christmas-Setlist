@@ -10,6 +10,8 @@ A phone-friendly site for following TubaChristmas music, upright or sideways.
 - **Copy** makes an editable copy of a concert set list.
 - **Share** sends a link. Opening a shared link for one of your own set lists saves a copy on the other person's phone.
 
+- **123** (in the viewer, on songs with fingerings) moves the numbers above or below the staff, hides them, or changes their size. Each phone remembers its choice.
+
 Your own set lists are saved in the browser on that phone. They aren't in this repo.
 
 ## Adding a song
@@ -33,6 +35,17 @@ Your own set lists are saved in the browser on that phone. They aren't in this r
 `fingerings` lists the parts whose pages have fingerings written in. A part with no page of its own falls back to `original`.
 
 4. To put it in a concert set list, add `{ "song": "up-on-the-housetop" }` to that list's `items` in `setlists`. Notes are `{ "note": "Intermission" }`.
+
+## Fingerings
+
+Fingerings aren't drawn into the photos. They live in `fingerings.json` and are drawn on top of the clean page:
+
+```json
+"silent-night": { "euph2": [ { "w": 1500, "h": 2000, "size": 22.4,
+  "marks": [ [x, yBelow, yAbove, "12"], ... ] } ] }
+```
+
+There's one entry per page, in the same order as that part's images. `x`/`y` are pixels in the page image, `yBelow` is the top of the number when it sits under the staff, and `yAbove` is its baseline when it sits over the chord. To fix a wrong fingering, change its text.
 
 ## Publishing
 

@@ -89,7 +89,18 @@
   .vnote{background:#fff4d6;color:#5a4300;font-size:.85rem;padding:6px 12px;text-align:center}
   .vnote:empty{display:none}
   .pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
-  .pages img{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto 8px;background:#fff}
+  .pg{position:relative;max-width:1100px;margin:0 auto 8px;background:#fff}
+  .pg img{display:block;width:100%;height:auto}
+  .pg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .pg svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+  #fbtn{font-size:.85rem;font-weight:800;letter-spacing:.02em}
+  #fbtn[aria-expanded="true"]{background:var(--gold);color:#3a2400}
+  .fpanel{background:#3a3a3c;color:#fff;padding:10px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));display:grid;gap:8px}
+  .frow{display:flex;align-items:center;gap:10px}
+  .frow > span{flex:0 0 72px;font-size:.85rem;color:#ccc}
+  .seg{flex:1;display:flex;background:#2a2a2c;border-radius:10px;padding:3px;gap:3px}
+  .seg button{flex:1;border:0;background:transparent;color:#fff;padding:8px 4px;border-radius:8px;font-size:.9rem;font-weight:600}
+  .seg button[aria-pressed="true"]{background:var(--gold);color:#3a2400}
   .bignote{max-width:640px;margin:10vh auto;padding:28px 24px;background:var(--noteBg);color:var(--noteInk);border-radius:16px;font-size:1.4rem;line-height:1.45;white-space:pre-wrap;text-align:center}
   .bignote small{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-bottom:10px}
   .upnext{color:#ddd;text-align:center;margin-top:-4vh;font-size:.95rem}
@@ -119,7 +130,12 @@
     <button id="vprev" aria-label="Previous">‹</button>
     <div class="vtitle"><b id="vtitle"></b><small id="vpart"></small></div>
     <button id="vnext" aria-label="Next">›</button>
+    <button id="fbtn" aria-expanded="false" aria-controls="fpanel" aria-label="Fingering settings" hidden>123</button>
     <button id="awake" aria-pressed="false" aria-label="Keep screen on" title="Keep screen on">☀</button>
+  </div>
+  <div class="fpanel" id="fpanel" hidden>
+    <div class="frow"><span>Fingerings</span><div class="seg" data-pref="pos"><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="off">Hide</button></div></div>
+    <div class="frow"><span>Size</span><div class="seg" data-pref="size"><button data-v="0.85">Small</button><button data-v="1.1">Medium</button><button data-v="1.4">Large</button></div></div>
   </div>
   <div class="vnote" id="vnote"></div>
   <div class="pages" id="pages"></div>
@@ -134,7 +150,7 @@ const store = {
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lib, songMap = {}, part, mine = store.get('setlists', []), wakeLock = null;
+let lib, songMap = {}, fing = {}, fpref = Object.assign({pos:'below', size:'1.1'}, store.get('fpref', {})), part, mine = store.get('setlists', []), wakeLock = null;
 
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); }
 function saveMine(){ store.set('setlists', mine); }
@@ -324,6 +340,7 @@ function openViewer(listId, i){
   box.innerHTML = '';
   $('vpart').textContent = partLabel(part);
   if(it.note != null){
+    $('fbtn').hidden = true; togglePanel(false);
     $('vtitle').textContent = 'Note'; $('vnote').textContent = '';
     const nxt = seq.slice(i + 1).find(x => x.song);
     box.innerHTML = `<div class="bignote"><small>Between songs</small>${esc(it.note || '(empty note)')}</div>` +
@@ -336,7 +353,16 @@ function openViewer(listId, i){
     $('vtitle').textContent = `${n}. ${s.title}`;
     const hasParts = lib.parts.some(p => (s.pages[p.id] || []).length && !(s.fingerings || []).includes(p.id));
     $('vnote').textContent = own.length || !hasParts ? '' : `No ${partLabel(part)} page for this song yet. Showing another part.`;
-    imgs.forEach((src, k) => { const im = new Image(); im.src = src; im.alt = `${s.title}, page ${k+1}`; im.decoding = 'async'; box.appendChild(im); });
+    const marks = (fing[s.id] || {})[part];
+    imgs.forEach((src, k) => {
+      const wrap = document.createElement('div'); wrap.className = 'pg';
+      const im = new Image(); im.src = src; im.alt = `${s.title}, page ${k+1}`; im.decoding = 'async';
+      wrap.appendChild(im);
+      if(marks && marks[k]) wrap.appendChild(overlay(marks[k]));
+      box.appendChild(wrap);
+    });
+    $('fbtn').hidden = !marks;
+    if(!marks) togglePanel(false);
     // warm the next song's first page
     const nx = seq.slice(i + 1).find(x => x.song);
     if(nx){ const ns = songMap[nx.song]; const src = (ns.pages[part] || ns.pages.original || [])[0]; if(src) new Image().src = src; }
@@ -347,6 +373,45 @@ function openViewer(listId, i){
   $('viewer').hidden = false;
   document.body.style.overflow = 'hidden';
 }
+const SVGNS = 'http://www.w3.org/2000/svg';
+function overlay(p){
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${p.w} ${p.h}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add('fing');
+  svg._data = p;
+  drawMarks(svg);
+  return svg;
+}
+function drawMarks(svg){
+  const p = svg._data; svg.textContent = '';
+  if(fpref.pos === 'off') return;
+  const fs = p.size * parseFloat(fpref.size);
+  p.marks.forEach(([x, yb, ya, t]) => {
+    const el = document.createElementNS(SVGNS, 'text');
+    el.setAttribute('x', x);
+    el.setAttribute('y', fpref.pos === 'above' ? ya : yb + fs * 0.8);
+    el.setAttribute('font-size', fs.toFixed(1));
+    el.setAttribute('stroke-width', (fs * 0.22).toFixed(1));
+    el.setAttribute('fill', '#c40000');
+    el.textContent = t;
+    svg.appendChild(el);
+  });
+}
+function syncPanel(){
+  document.querySelectorAll('#fpanel .seg').forEach(seg => seg.querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(fpref[seg.dataset.pref]) === b.dataset.v)));
+}
+function togglePanel(open){
+  $('fpanel').hidden = !open; $('fbtn').setAttribute('aria-expanded', String(open));
+}
+$('fbtn').onclick = () => togglePanel($('fpanel').hidden);
+document.querySelectorAll('#fpanel .seg button').forEach(b => b.onclick = () => {
+  fpref[b.parentNode.dataset.pref] = b.dataset.v; store.set('fpref', fpref); syncPanel();
+  document.querySelectorAll('svg.fing').forEach(drawMarks);
+});
+syncPanel();
+
 function closeViewer(){ $('viewer').hidden = true; document.body.style.overflow = ''; vstate = null; }
 $('vback').onclick = () => { const id = vstate && vstate.listId; go(id && id !== 'all' ? {list:id} : {}); };
 $('vprev').onclick = () => vstate && vstate.i > 0 && go({list:vstate.listId, i:vstate.i - 1}, true);
@@ -372,6 +437,7 @@ $('awake').onclick = async () => {
   try{ lib = await (await fetch('songs.json', {cache:'no-cache'})).json(); }
   catch(e){ $('main').innerHTML = '<p class="empty">Couldn\'t load songs.json</p>'; return; }
   lib.songs.forEach(s => songMap[s.id] = s);
+  try{ fing = await (await fetch('fingerings.json', {cache:'no-cache'})).json(); }catch(e){ fing = {}; }
   part = store.get('part', null) || lib.parts[0].id;
   if(!lib.parts.some(p => p.id === part)) part = lib.parts[0].id;
   // old links like #song=3&part=euph2 → Denver list

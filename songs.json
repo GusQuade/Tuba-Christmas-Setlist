@@ -27,9 +27,6 @@
       "pages": {
         "original": [
           "music/01-adeste-fideles/original.jpg"
-        ],
-        "euph2": [
-          "music/01-adeste-fideles/euph2.jpg"
         ]
       }
     },
@@ -42,9 +39,6 @@
       "pages": {
         "original": [
           "music/02-deck-the-halls/original.jpg"
-        ],
-        "euph2": [
-          "music/02-deck-the-halls/euph2.jpg"
         ]
       }
     },
@@ -57,9 +51,6 @@
       "pages": {
         "original": [
           "music/03-god-rest-ye/original.jpg"
-        ],
-        "euph2": [
-          "music/03-god-rest-ye/euph2.jpg"
         ]
       }
     },
@@ -72,9 +63,6 @@
       "pages": {
         "original": [
           "music/04-joy-to-the-world/original.jpg"
-        ],
-        "euph2": [
-          "music/04-joy-to-the-world/euph2.jpg"
         ]
       }
     },
@@ -87,9 +75,6 @@
       "pages": {
         "original": [
           "music/05-angels-we-have-heard/original.jpg"
-        ],
-        "euph2": [
-          "music/05-angels-we-have-heard/euph2.jpg"
         ]
       }
     },
@@ -102,9 +87,6 @@
       "pages": {
         "original": [
           "music/06-we-three-kings/original.jpg"
-        ],
-        "euph2": [
-          "music/06-we-three-kings/euph2.jpg"
         ]
       }
     },
@@ -118,10 +100,6 @@
         "original": [
           "music/07-hark-the-herald/original-1.jpg",
           "music/07-hark-the-herald/original-2.jpg"
-        ],
-        "euph2": [
-          "music/07-hark-the-herald/euph2-1.jpg",
-          "music/07-hark-the-herald/euph2-2.jpg"
         ]
       }
     },
@@ -138,8 +116,8 @@
           "music/08-jingle-bells/original-2.jpg"
         ],
         "euph2": [
-          "music/08-jingle-bells/euph2-1.jpg",
-          "music/08-jingle-bells/euph2-2.jpg"
+          "music/08-jingle-bells/original-1.jpg",
+          "music/08-jingle-bells/original-2.jpg"
         ],
         "euph1": [
           "music/08-jingle-bells/euph1-1.jpg",
@@ -164,9 +142,6 @@
       "pages": {
         "original": [
           "music/09-silent-night/original.jpg"
-        ],
-        "euph2": [
-          "music/09-silent-night/euph2.jpg"
         ]
       }
     }

@@ -10,6 +10,7 @@ A phone-friendly site for following TubaChristmas music, upright or sideways.
 - **Copy** makes an editable copy of a concert set list.
 - **Share** sends a link. Opening a shared link for one of your own set lists saves a copy on the other person's phone.
 
+- Tap the part name under the song title (like **Euph 2 ▾**) to switch parts without leaving the song.
 - **123** (in the viewer, on songs with fingerings) moves the numbers above or below the staff, hides them, or changes their size. Each phone remembers its choice.
 
 Your own set lists are saved in the browser on that phone. They aren't in this repo.

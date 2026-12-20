@@ -85,6 +85,12 @@
   .vtitle{flex:1;min-width:0;text-align:center;line-height:1.15}
   .vtitle b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vtitle small{color:var(--gold);font-weight:600}
+  .vtitle .vpartbtn{background:transparent;border:0;color:var(--gold);font-weight:700;font-size:.8rem;min-width:0;height:auto;padding:1px 8px;border-radius:999px}
+  .vtitle .vpartbtn::after{content:' ▾'}
+  .vtitle .vpartbtn[aria-expanded="true"]{background:rgba(255,255,255,.15)}
+  .vparts{display:flex;gap:6px;overflow-x:auto;background:#3a3a3c;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+  .vparts button{flex:1 0 auto;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:7px 12px;border-radius:999px;font-weight:600;font-size:.9rem}
+  .vparts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3a2400}
   #awake[aria-pressed="true"]{background:var(--gold);color:#3a2400}
   .vnote{background:#fff4d6;color:#5a4300;font-size:.85rem;padding:6px 12px;text-align:center}
   .vnote:empty{display:none}
@@ -107,7 +113,7 @@
   @media (orientation:landscape) and (max-height:500px){
     .vbar{padding-top:4px;padding-bottom:4px}
     .vbar button{height:38px}
-    .vtitle small{display:none}
+    .vtitle .vpartbtn{font-size:.75rem}
   }
   .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:1}
@@ -128,11 +134,12 @@
   <div class="vbar">
     <button id="vback" aria-label="Back to set list">✕</button>
     <button id="vprev" aria-label="Previous">‹</button>
-    <div class="vtitle"><b id="vtitle"></b><small id="vpart"></small></div>
+    <div class="vtitle"><b id="vtitle"></b><button id="vpart" class="vpartbtn" aria-expanded="false" aria-controls="vparts"></button></div>
     <button id="vnext" aria-label="Next">›</button>
     <button id="fbtn" aria-expanded="false" aria-controls="fpanel" aria-label="Fingering settings" hidden>123</button>
     <button id="awake" aria-pressed="false" aria-label="Keep screen on" title="Keep screen on">☀</button>
   </div>
+  <div class="vparts" id="vparts" role="group" aria-label="Switch part" hidden></div>
   <div class="fpanel" id="fpanel" hidden>
     <div class="frow"><span>Fingerings</span><div class="seg" data-pref="pos"><button data-v="below">Below</button><button data-v="above">Above</button><button data-v="off">Hide</button></div></div>
     <div class="frow"><span>Size</span><div class="seg" data-pref="size"><button data-v="0.85">Small</button><button data-v="1.1">Medium</button><button data-v="1.4">Large</button></div></div>
@@ -189,6 +196,7 @@ function renderParts(){
 
 /* ---------- screens ---------- */
 function render(){
+  if(!lib) return;
   const r = route();
   if(r.import){ return importList(r.import); }
   if(r.list && r.i != null){ return openViewer(r.list, +r.i); }
@@ -410,12 +418,31 @@ function syncPanel(){
 function togglePanel(open){
   $('fpanel').hidden = !open; $('fbtn').setAttribute('aria-expanded', String(open));
 }
-$('fbtn').onclick = () => togglePanel($('fpanel').hidden);
+$('fbtn').onclick = () => { $('vparts').hidden = true; $('vpart').setAttribute('aria-expanded','false'); togglePanel($('fpanel').hidden); };
 document.querySelectorAll('#fpanel .seg button').forEach(b => b.onclick = () => {
   fpref[b.parentNode.dataset.pref] = b.dataset.v; store.set('fpref', fpref); syncPanel();
   document.querySelectorAll('svg.fing').forEach(drawMarks);
 });
 syncPanel();
+
+function renderVParts(){
+  const box = $('vparts'); box.innerHTML = '';
+  lib.parts.forEach(p => {
+    const b = document.createElement('button'); b.textContent = p.label; b.setAttribute('aria-pressed', p.id === part);
+    b.onclick = () => {
+      part = p.id; store.set('part', part);
+      box.hidden = true; $('vpart').setAttribute('aria-expanded','false');
+      if(vstate) openViewer(vstate.listId, vstate.i);
+      toast('Showing ' + p.label);
+    };
+    box.appendChild(b);
+  });
+}
+$('vpart').onclick = () => {
+  const open = $('vparts').hidden;
+  if(open){ renderVParts(); togglePanel(false); }
+  $('vparts').hidden = !open; $('vpart').setAttribute('aria-expanded', String(open));
+};
 
 function closeViewer(){ $('viewer').hidden = true; document.body.style.overflow = ''; vstate = null; }
 $('vback').onclick = () => { const id = vstate && vstate.listId; go(id && id !== 'all' ? {list:id} : {}); };

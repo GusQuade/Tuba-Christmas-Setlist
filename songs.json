@@ -173,7 +173,10 @@
         "euph2": [
           "music/x-home-for-the-holidays/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "here-comes-santa-claus",
@@ -185,7 +188,10 @@
         "euph2": [
           "music/x-here-comes-santa-claus/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "frosty-the-snowman",
@@ -214,7 +220,10 @@
         "euph2": [
           "music/x-white-christmas/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "christmas-time-is-here",
@@ -226,7 +235,10 @@
         "euph2": [
           "music/x-christmas-time-is-here/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "beginning-to-look-like-christmas",
@@ -247,7 +259,10 @@
         "euph2": [
           "music/x-silver-bells/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "rudolph",

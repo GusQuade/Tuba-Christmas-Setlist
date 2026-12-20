@@ -1,5 +1,4 @@
 {
-  "event": "TubaChristmas",
   "parts": [
     {
       "id": "euph1",
@@ -20,8 +19,11 @@
   ],
   "songs": [
     {
-      "number": 1,
+      "id": "adeste-fideles",
       "title": "Adeste Fideles",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/01-adeste-fideles/original.jpg"
@@ -32,8 +34,11 @@
       }
     },
     {
-      "number": 2,
+      "id": "deck-the-halls",
       "title": "Deck the Halls",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/02-deck-the-halls/original.jpg"
@@ -44,8 +49,11 @@
       }
     },
     {
-      "number": 3,
+      "id": "god-rest-ye",
       "title": "God Rest Ye Merry, Gentlemen",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/03-god-rest-ye/original.jpg"
@@ -56,8 +64,11 @@
       }
     },
     {
-      "number": 4,
+      "id": "joy-to-the-world",
       "title": "Joy to the World",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/04-joy-to-the-world/original.jpg"
@@ -68,8 +79,11 @@
       }
     },
     {
-      "number": 5,
+      "id": "angels",
       "title": "Angels We Have Heard on High",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/05-angels-we-have-heard/original.jpg"
@@ -80,8 +94,11 @@
       }
     },
     {
-      "number": 6,
+      "id": "we-three-kings",
       "title": "We Three Kings",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/06-we-three-kings/original.jpg"
@@ -92,8 +109,11 @@
       }
     },
     {
-      "number": 7,
+      "id": "hark-the-herald",
       "title": "Hark! The Herald Angels Sing",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/07-hark-the-herald/original-1.jpg",
@@ -106,8 +126,12 @@
       }
     },
     {
-      "number": 8,
-      "title": "Jingle Bells (Euph 2 part)",
+      "id": "jingle-bells",
+      "title": "Jingle Bells",
+      "note": "Separate parts, no full score",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/08-jingle-bells/original-1.jpg",
@@ -116,12 +140,27 @@
         "euph2": [
           "music/08-jingle-bells/euph2-1.jpg",
           "music/08-jingle-bells/euph2-2.jpg"
+        ],
+        "euph1": [
+          "music/08-jingle-bells/euph1-1.jpg",
+          "music/08-jingle-bells/euph1-2.jpg"
+        ],
+        "tuba1": [
+          "music/08-jingle-bells/tuba1-1.jpg",
+          "music/08-jingle-bells/tuba1-2.jpg"
+        ],
+        "tuba2": [
+          "music/08-jingle-bells/tuba2-1.jpg",
+          "music/08-jingle-bells/tuba2-2.jpg"
         ]
       }
     },
     {
-      "number": 9,
+      "id": "silent-night",
       "title": "Silent Night",
+      "fingerings": [
+        "euph2"
+      ],
       "pages": {
         "original": [
           "music/09-silent-night/original.jpg"
@@ -130,6 +169,41 @@
           "music/09-silent-night/euph2.jpg"
         ]
       }
+    }
+  ],
+  "setlists": [
+    {
+      "id": "denver-2026",
+      "name": "Denver 2026",
+      "items": [
+        {
+          "song": "adeste-fideles"
+        },
+        {
+          "song": "deck-the-halls"
+        },
+        {
+          "song": "god-rest-ye"
+        },
+        {
+          "song": "joy-to-the-world"
+        },
+        {
+          "song": "angels"
+        },
+        {
+          "song": "we-three-kings"
+        },
+        {
+          "song": "hark-the-herald"
+        },
+        {
+          "song": "jingle-bells"
+        },
+        {
+          "song": "silent-night"
+        }
+      ]
     }
   ]
 }

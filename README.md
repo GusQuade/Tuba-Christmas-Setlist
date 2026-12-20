@@ -1,30 +1,38 @@
-# TubaChristmas Set List
+# TubaChristmas Set Lists
 
-A phone-friendly site for following our TubaChristmas music, upright or sideways.
+A phone-friendly site for following TubaChristmas music, upright or sideways.
 
-- Pick your part (Euph 1, Euph 2, Tuba 1, Tuba 2) at the top. The site remembers your choice.
-- Tap a song to open it. Use ‹ › to move through the set list, and ☀ to keep the screen on while you play.
-- Pinch to zoom. Turn the phone sideways to make the page fill the width.
-- A link like `.../#song=1&part=euph2` opens that song and part directly.
+## Using it
+
+- **Home** lists the concert set lists (like *Denver 2026*), your own set lists, and every song.
+- Open a set list, pick your part (Euph 1, Euph 2, Tuba 1, Tuba 2), and tap a song. Use ‹ › to move through the list and ☀ to keep the screen on.
+- **New set list:** add songs, reorder them with ▲ ▼, remove them with ✕, and add notes between songs (like "Intermission" or "Sing-along"). Notes show up as their own page in the viewer.
+- **Copy** makes an editable copy of a concert set list.
+- **Share** sends a link. Opening a shared link for one of your own set lists saves a copy on the other person's phone.
+
+Your own set lists are saved in the browser on that phone. They aren't in this repo.
 
 ## Adding a song
 
-1. Make a folder: `music/NN-song-name/` (for example `music/02-angels-we-have-heard/`).
-2. Put the photos in it: `original.jpg` for the plain page, and one file per marked-up part, such as `euph2.jpg`.
-3. Add an entry to `songs.json`:
+1. Make a folder in `music/`, like `music/10-up-on-the-housetop/`.
+2. Add the photos: `original.jpg` for the full score, plus a file for each part that has its own page (`euph2.jpg`, or `tuba1-1.jpg` and `tuba1-2.jpg` for two pages).
+3. Add the song to `songs` in `songs.json`:
 
 ```json
 {
-  "number": 2,
-  "title": "Angels We Have Heard On High",
+  "id": "up-on-the-housetop",
+  "title": "Up on the Housetop",
+  "fingerings": ["euph2"],
   "pages": {
-    "original": ["music/02-angels-we-have-heard/original.jpg"],
-    "euph2": ["music/02-angels-we-have-heard/euph2.jpg"]
+    "original": ["music/10-up-on-the-housetop/original.jpg"],
+    "euph2": ["music/10-up-on-the-housetop/euph2.jpg"]
   }
 }
 ```
 
-A song that runs over several pages lists each image in order. If a part has no marked-up page yet, the site shows the original.
+`fingerings` lists the parts whose pages have fingerings written in. A part with no page of its own falls back to `original`.
+
+4. To put it in a concert set list, add `{ "song": "up-on-the-housetop" }` to that list's `items` in `setlists`. Notes are `{ "note": "Intermission" }`.
 
 ## Publishing
 

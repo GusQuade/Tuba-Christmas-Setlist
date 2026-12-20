@@ -238,9 +238,13 @@
         ],
         "euph2": [
           "music/x-christmas-time-is-here/euph2.jpg"
+        ],
+        "euph1": [
+          "music/x-christmas-time-is-here/euph2.jpg"
         ]
       },
       "fingerings": [
+        "euph1",
         "euph2"
       ]
     },

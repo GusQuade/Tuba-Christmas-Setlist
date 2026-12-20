@@ -4,6 +4,7 @@ from strip import tracks, fit
 from annot import FING, midi
 from export import above_y
 import edits
+PART='euph2'
 SITE={'ctih':('christmas-time-is-here',0),'home':('home-for-the-holidays',0),'santaB':('here-comes-santa-claus',0),
  'white':('white-christmas',0),'silver':('silver-bells',0),'frosty':('frosty-the-snowman',0),'rudolph':('rudolph',0),'wewish':('we-wish-you-a-merry-christmas',0),'shep':('while-shepherds',0),'gs1':('greensleeves',0),'gs2':('greensleeves',1)}
 def notes_for(n):
@@ -27,7 +28,7 @@ def build(n):
         L,_=fit(tr[si],W)
         for x,p in lst:
             X=min(max(int(x0+x),0),W-1); top,bot=float(L[X,0]),float(L[X,4]); sp=(bot-top)/4; sps.append(sp)
-            ps=p.split('/')[-1:];  # chords: Euph 2 takes the bottom note only
+            ps=p.split('/')[:1] if PART=='euph1' else p.split('/')[-1:];  # chords: Euph 1 top note, Euph 2 bottom note
             ps=ps; ya=max(above_y(img,X,top,bot), top-4.5*sp)
             fs=sp*1.45
             for k,q in enumerate(ps):   # k=0 top note
@@ -38,7 +39,9 @@ def build(n):
     return {'w':round(W*sc),'h':round(H*sc),'size':round(float(np.median(sps))*1.45*sc,1),'marks':marks}
 if __name__=='__main__':
     F=json.load(open('/home/claude/site/fingerings.json'))
-    for n in sys.argv[1:]:
-        sid,pi=SITE[n]; p=build(n); F.setdefault(sid,{}).setdefault('euph2',[]); L=F[sid]['euph2']; L+= [None]*(pi+1-len(L)); L[pi]=p
+    args=sys.argv[1:]
+    if args and args[0].startswith('--part='): PART=args.pop(0).split('=')[1]
+    for n in args:
+        sid,pi=SITE[n]; p=build(n); F.setdefault(sid,{}).setdefault(PART,[]); L=F[sid][PART]; L+= [None]*(pi+1-len(L)); L[pi]=p
         print(n,sid,len(p['marks']),p['w'],p['h'])
     json.dump(F,open('/home/claude/site/fingerings.json','w'),separators=(',',':'))

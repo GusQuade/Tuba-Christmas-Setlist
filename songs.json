@@ -205,7 +205,10 @@
           "music/x-frosty-the-snowman/euph2-1.jpg",
           "music/x-frosty-the-snowman/euph2-2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "white-christmas",

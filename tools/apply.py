@@ -12,7 +12,7 @@ def notes_for(n):
     for s in det:
         si=s['staff']
         if si in H: out[si]=(s['x0'],list(H[si])); continue
-        if H: continue  # hand-transcribed songs: skip other staves
+        if n in ('shep','gs1','gs2'): continue  # score pages: skip tuba staves
         e=E.get(si,{}); lst=[]
         for i,(x,p,y,t) in enumerate(s['notes']):
             if i in e.get('drop',[]): continue

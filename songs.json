@@ -277,7 +277,10 @@
         "euph2": [
           "music/x-rudolph/euph2.jpg"
         ]
-      }
+      },
+      "fingerings": [
+        "euph2"
+      ]
     },
     {
       "id": "feliz-navidad",

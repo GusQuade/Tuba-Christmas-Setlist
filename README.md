@@ -5,7 +5,7 @@ A phone-friendly site for following TubaChristmas music, upright or sideways.
 ## Using it
 
 - **Home** lists the concert set lists (like *Denver 2026*), your own set lists, and every song.
-- Open a set list, pick your part (Euph 1, Euph 2, Tuba 1, Tuba 2), and tap a song. Use ‹ › to move through the list and ☀ to keep the screen on.
+- Open a set list, pick your part (Euph 1, Euph 2, Tuba 1, Tuba 2), and tap a song. Swipe left or right (or use ‹ ›) to move through the list, and ☀ to keep the screen on.
 - **New set list:** add songs, reorder them with ▲ ▼, remove them with ✕, and add notes between songs (like "Intermission" or "Sing-along"). Notes show up as their own page in the viewer.
 - **Copy** makes an editable copy of a concert set list.
 - **Share** sends a link. Opening a shared link for one of your own set lists saves a copy on the other person's phone.

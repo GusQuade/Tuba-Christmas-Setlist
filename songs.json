@@ -330,6 +330,19 @@
           "music/27-greensleeves/original-2.jpg"
         ]
       }
+    },
+    {
+      "id": "who-can-retell",
+      "title": "Who Can Retell? (Tuba Quartet)",
+      "note": "Shared with permission from Rabbi Doug Weber",
+      "pages": {
+        "tuba1": [
+          "music/x-who-can-retell/tuba1.jpg"
+        ],
+        "tuba2": [
+          "music/x-who-can-retell/tuba2.jpg"
+        ]
+      }
     }
   ],
   "setlists": [

@@ -169,6 +169,9 @@
       "pages": {
         "tuba1": [
           "music/x-home-for-the-holidays/tuba1.jpg"
+        ],
+        "euph2": [
+          "music/x-home-for-the-holidays/euph2.jpg"
         ]
       }
     },
@@ -178,6 +181,9 @@
       "pages": {
         "tuba1": [
           "music/x-here-comes-santa-claus/tuba1.jpg"
+        ],
+        "euph2": [
+          "music/x-here-comes-santa-claus/euph2.jpg"
         ]
       }
     },
@@ -188,6 +194,10 @@
         "tuba1": [
           "music/x-frosty-the-snowman/tuba1-1.jpg",
           "music/x-frosty-the-snowman/tuba1-2.jpg"
+        ],
+        "euph2": [
+          "music/x-frosty-the-snowman/euph2-1.jpg",
+          "music/x-frosty-the-snowman/euph2-2.jpg"
         ]
       }
     },
@@ -200,6 +210,9 @@
         ],
         "tuba2": [
           "music/x-white-christmas/tuba2.jpg"
+        ],
+        "euph2": [
+          "music/x-white-christmas/euph2.jpg"
         ]
       }
     },
@@ -209,6 +222,9 @@
       "pages": {
         "tuba2": [
           "music/x-christmas-time-is-here/tuba2.jpg"
+        ],
+        "euph2": [
+          "music/x-christmas-time-is-here/euph2.jpg"
         ]
       }
     },
@@ -227,6 +243,9 @@
       "pages": {
         "tuba1": [
           "music/x-silver-bells/tuba1.jpg"
+        ],
+        "euph2": [
+          "music/x-silver-bells/euph2.jpg"
         ]
       }
     },
@@ -236,6 +255,9 @@
       "pages": {
         "tuba1": [
           "music/x-rudolph/tuba1.jpg"
+        ],
+        "euph2": [
+          "music/x-rudolph/euph2.jpg"
         ]
       }
     },
@@ -254,6 +276,9 @@
       "pages": {
         "tuba2": [
           "music/x-we-wish-you-a-merry-christmas/tuba2.jpg"
+        ],
+        "euph2": [
+          "music/x-we-wish-you-a-merry-christmas/euph2.jpg"
         ]
       }
     }

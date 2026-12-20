@@ -27,7 +27,8 @@ def build(n):
         L,_=fit(tr[si],W)
         for x,p in lst:
             X=min(max(int(x0+x),0),W-1); top,bot=float(L[X,0]),float(L[X,4]); sp=(bot-top)/4; sps.append(sp)
-            ps=p.split('/'); ya=max(above_y(img,X,top,bot), top-4.5*sp)
+            ps=p.split('/')[-1:];  # chords: Euph 2 takes the bottom note only
+            ps=ps; ya=max(above_y(img,X,top,bot), top-4.5*sp)
             fs=sp*1.45
             for k,q in enumerate(ps):   # k=0 top note
                 f=FING[midi(q)]

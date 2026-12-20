@@ -5,13 +5,14 @@ from annot import FING, midi
 from export import above_y
 import edits
 SITE={'ctih':('christmas-time-is-here',0),'home':('home-for-the-holidays',0),'santaB':('here-comes-santa-claus',0),
- 'white':('white-christmas',0),'silver':('silver-bells',0),'frosty':('frosty-the-snowman',0),'rudolph':('rudolph',0),'wewish':('we-wish-you-a-merry-christmas',0)}
+ 'white':('white-christmas',0),'silver':('silver-bells',0),'frosty':('frosty-the-snowman',0),'rudolph':('rudolph',0),'wewish':('we-wish-you-a-merry-christmas',0),'shep':('while-shepherds',0)}
 def notes_for(n):
     det=json.load(open(f'/home/claude/b4/{n}.json')); E=edits.E.get(n,{}); H=getattr(edits,'H',{}).get(n,{})
     out={}
     for s in det:
         si=s['staff']
         if si in H: out[si]=(s['x0'],list(H[si])); continue
+        if n=='shep': continue  # tuba staves of the score
         e=E.get(si,{}); lst=[]
         for i,(x,p,y,t) in enumerate(s['notes']):
             if i in e.get('drop',[]): continue

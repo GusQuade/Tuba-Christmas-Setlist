@@ -305,6 +305,18 @@
       "fingerings": [
         "euph2"
       ]
+    },
+    {
+      "id": "while-shepherds",
+      "title": "While Shepherds Watched Their Flocks by Night",
+      "fingerings": [
+        "euph2"
+      ],
+      "pages": {
+        "original": [
+          "music/16-while-shepherds/original.jpg"
+        ]
+      }
     }
   ],
   "setlists": [
@@ -328,9 +340,6 @@
           "note": "Interlude: \u201cWhat Is That Horn?\u201d"
         },
         {
-          "song": "home-for-the-holidays"
-        },
-        {
           "song": "here-comes-santa-claus"
         },
         {
@@ -343,13 +352,10 @@
           "song": "frosty-the-snowman"
         },
         {
-          "song": "angels"
+          "song": "while-shepherds"
         },
         {
           "song": "we-three-kings"
-        },
-        {
-          "song": "jolly-good-fellow"
         },
         {
           "note": "Interlude: Recognition of Schools"
@@ -361,16 +367,13 @@
           "song": "christmas-time-is-here"
         },
         {
-          "song": "beginning-to-look-like-christmas"
-        },
-        {
           "song": "silver-bells"
         },
         {
           "song": "rudolph"
         },
         {
-          "song": "feliz-navidad"
+          "note": "Greensleeves (book p. 27)\nMusic not on the site yet. Use the large book."
         },
         {
           "song": "jingle-bells"

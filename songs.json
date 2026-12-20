@@ -162,6 +162,100 @@
           "music/09-silent-night/original.jpg"
         ]
       }
+    },
+    {
+      "id": "home-for-the-holidays",
+      "title": "(There's No Place Like) Home for the Holidays",
+      "pages": {
+        "tuba1": [
+          "music/x-home-for-the-holidays/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "here-comes-santa-claus",
+      "title": "Here Comes Santa Claus",
+      "pages": {
+        "tuba1": [
+          "music/x-here-comes-santa-claus/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "frosty-the-snowman",
+      "title": "Frosty the Snowman",
+      "pages": {
+        "tuba1": [
+          "music/x-frosty-the-snowman/tuba1-1.jpg",
+          "music/x-frosty-the-snowman/tuba1-2.jpg"
+        ]
+      }
+    },
+    {
+      "id": "white-christmas",
+      "title": "White Christmas",
+      "pages": {
+        "tuba1": [
+          "music/x-white-christmas/tuba1.jpg"
+        ],
+        "tuba2": [
+          "music/x-white-christmas/tuba2.jpg"
+        ]
+      }
+    },
+    {
+      "id": "christmas-time-is-here",
+      "title": "Christmas Time Is Here",
+      "pages": {
+        "tuba2": [
+          "music/x-christmas-time-is-here/tuba2.jpg"
+        ]
+      }
+    },
+    {
+      "id": "beginning-to-look-like-christmas",
+      "title": "It's Beginning to Look a Lot Like Christmas",
+      "pages": {
+        "tuba1": [
+          "music/x-beginning-to-look-like-christmas/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "silver-bells",
+      "title": "Silver Bells",
+      "pages": {
+        "tuba1": [
+          "music/x-silver-bells/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "rudolph",
+      "title": "Rudolph the Red-Nosed Reindeer",
+      "pages": {
+        "tuba1": [
+          "music/x-rudolph/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "feliz-navidad",
+      "title": "Feliz Navidad",
+      "pages": {
+        "tuba1": [
+          "music/x-feliz-navidad/tuba1.jpg"
+        ]
+      }
+    },
+    {
+      "id": "we-wish-you-a-merry-christmas",
+      "title": "We Wish You a Merry Christmas",
+      "pages": {
+        "tuba2": [
+          "music/x-we-wish-you-a-merry-christmas/tuba2.jpg"
+        ]
+      }
     }
   ],
   "setlists": [

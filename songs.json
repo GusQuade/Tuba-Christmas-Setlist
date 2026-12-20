@@ -276,10 +276,22 @@
           "song": "god-rest-ye"
         },
         {
-          "note": "\u201cWhat's That Horn?\u201d segment"
+          "note": "Interlude: \u201cWhat Is That Horn?\u201d"
+        },
+        {
+          "song": "home-for-the-holidays"
+        },
+        {
+          "song": "here-comes-santa-claus"
+        },
+        {
+          "song": "white-christmas"
         },
         {
           "song": "joy-to-the-world"
+        },
+        {
+          "song": "frosty-the-snowman"
         },
         {
           "song": "angels"
@@ -291,13 +303,34 @@
           "song": "jolly-good-fellow"
         },
         {
+          "note": "Interlude: Recognition of Schools"
+        },
+        {
           "song": "hark-the-herald"
+        },
+        {
+          "song": "christmas-time-is-here"
+        },
+        {
+          "song": "beginning-to-look-like-christmas"
+        },
+        {
+          "song": "silver-bells"
+        },
+        {
+          "song": "rudolph"
+        },
+        {
+          "song": "feliz-navidad"
         },
         {
           "song": "jingle-bells"
         },
         {
           "song": "silent-night"
+        },
+        {
+          "song": "we-wish-you-a-merry-christmas"
         }
       ]
     }

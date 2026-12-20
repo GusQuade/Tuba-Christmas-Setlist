@@ -31,6 +31,15 @@
       }
     },
     {
+      "id": "welcome-chords",
+      "title": "The Welcome (chords)",
+      "pages": {
+        "original": [
+          "music/01b-welcome/original.jpg"
+        ]
+      }
+    },
+    {
       "id": "deck-the-halls",
       "title": "Deck the Halls",
       "fingerings": [
@@ -87,6 +96,15 @@
       "pages": {
         "original": [
           "music/06-we-three-kings/original.jpg"
+        ]
+      }
+    },
+    {
+      "id": "jolly-good-fellow",
+      "title": "For He's a Jolly Good Fellow",
+      "pages": {
+        "original": [
+          "music/06b-jolly-good-fellow/original.jpg"
         ]
       }
     },
@@ -155,10 +173,16 @@
           "song": "adeste-fideles"
         },
         {
+          "song": "welcome-chords"
+        },
+        {
           "song": "deck-the-halls"
         },
         {
           "song": "god-rest-ye"
+        },
+        {
+          "note": "\u201cWhat's That Horn?\u201d segment"
         },
         {
           "song": "joy-to-the-world"
@@ -168,6 +192,9 @@
         },
         {
           "song": "we-three-kings"
+        },
+        {
+          "song": "jolly-good-fellow"
         },
         {
           "song": "hark-the-herald"

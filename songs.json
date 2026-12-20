@@ -26,7 +26,7 @@
       ],
       "pages": {
         "original": [
-          "music/01-adeste-fideles/original.jpg"
+          "music/01-adeste-fideles/original.jpg?v=ee9b749d"
         ]
       }
     },
@@ -35,7 +35,7 @@
       "title": "The Welcome (chords)",
       "pages": {
         "original": [
-          "music/01b-welcome/original.jpg"
+          "music/01b-welcome/original.jpg?v=d1838833"
         ]
       }
     },
@@ -47,7 +47,7 @@
       ],
       "pages": {
         "original": [
-          "music/02-deck-the-halls/original.jpg"
+          "music/02-deck-the-halls/original.jpg?v=0fdce2d1"
         ]
       }
     },
@@ -59,7 +59,7 @@
       ],
       "pages": {
         "original": [
-          "music/03-god-rest-ye/original.jpg"
+          "music/03-god-rest-ye/original.jpg?v=df81bec1"
         ]
       }
     },
@@ -72,7 +72,7 @@
       ],
       "pages": {
         "original": [
-          "music/04-joy-to-the-world/original.jpg"
+          "music/04-joy-to-the-world/original.jpg?v=e57e9e84"
         ]
       }
     },
@@ -84,7 +84,7 @@
       ],
       "pages": {
         "original": [
-          "music/05-angels-we-have-heard/original.jpg"
+          "music/05-angels-we-have-heard/original.jpg?v=c2edee5a"
         ]
       }
     },
@@ -96,7 +96,7 @@
       ],
       "pages": {
         "original": [
-          "music/06-we-three-kings/original.jpg"
+          "music/06-we-three-kings/original.jpg?v=4515fc8c"
         ]
       }
     },
@@ -105,7 +105,7 @@
       "title": "For He's a Jolly Good Fellow",
       "pages": {
         "original": [
-          "music/06b-jolly-good-fellow/original.jpg"
+          "music/06b-jolly-good-fellow/original.jpg?v=f217d95c"
         ]
       }
     },
@@ -117,8 +117,8 @@
       ],
       "pages": {
         "original": [
-          "music/07-hark-the-herald/original-1.jpg",
-          "music/07-hark-the-herald/original-2.jpg"
+          "music/07-hark-the-herald/original-1.jpg?v=289e5947",
+          "music/07-hark-the-herald/original-2.jpg?v=81757b53"
         ]
       }
     },
@@ -131,24 +131,24 @@
       ],
       "pages": {
         "original": [
-          "music/08-jingle-bells/original-1.jpg",
-          "music/08-jingle-bells/original-2.jpg"
+          "music/08-jingle-bells/original-1.jpg?v=e467c07a",
+          "music/08-jingle-bells/original-2.jpg?v=7c1fb507"
         ],
         "euph2": [
-          "music/08-jingle-bells/original-1.jpg",
-          "music/08-jingle-bells/original-2.jpg"
+          "music/08-jingle-bells/original-1.jpg?v=e467c07a",
+          "music/08-jingle-bells/original-2.jpg?v=7c1fb507"
         ],
         "euph1": [
-          "music/08-jingle-bells/euph1-1.jpg",
-          "music/08-jingle-bells/euph1-2.jpg"
+          "music/08-jingle-bells/euph1-1.jpg?v=2730ac0c",
+          "music/08-jingle-bells/euph1-2.jpg?v=593eb662"
         ],
         "tuba1": [
-          "music/08-jingle-bells/tuba1-1.jpg",
-          "music/08-jingle-bells/tuba1-2.jpg"
+          "music/08-jingle-bells/tuba1-1.jpg?v=440c6afb",
+          "music/08-jingle-bells/tuba1-2.jpg?v=2232d24e"
         ],
         "tuba2": [
-          "music/08-jingle-bells/tuba2-1.jpg",
-          "music/08-jingle-bells/tuba2-2.jpg"
+          "music/08-jingle-bells/tuba2-1.jpg?v=ae72e7ec",
+          "music/08-jingle-bells/tuba2-2.jpg?v=5436adef"
         ]
       }
     },
@@ -160,7 +160,7 @@
       ],
       "pages": {
         "original": [
-          "music/09-silent-night/original.jpg"
+          "music/09-silent-night/original.jpg?v=960d9a21"
         ]
       }
     },
@@ -169,10 +169,10 @@
       "title": "(There's No Place Like) Home for the Holidays",
       "pages": {
         "tuba1": [
-          "music/x-home-for-the-holidays/tuba1.jpg"
+          "music/x-home-for-the-holidays/tuba1.jpg?v=baf3d8d5"
         ],
         "euph2": [
-          "music/x-home-for-the-holidays/euph2.jpg"
+          "music/x-home-for-the-holidays/euph2.jpg?v=d1437405"
         ]
       },
       "fingerings": [
@@ -184,10 +184,10 @@
       "title": "Here Comes Santa Claus",
       "pages": {
         "tuba1": [
-          "music/x-here-comes-santa-claus/tuba1.jpg"
+          "music/x-here-comes-santa-claus/tuba1.jpg?v=8770740d"
         ],
         "euph2": [
-          "music/x-here-comes-santa-claus/euph2.jpg"
+          "music/x-here-comes-santa-claus/euph2.jpg?v=aaa04bec"
         ]
       },
       "fingerings": [
@@ -199,12 +199,12 @@
       "title": "Frosty the Snowman",
       "pages": {
         "tuba1": [
-          "music/x-frosty-the-snowman/tuba1-1.jpg",
-          "music/x-frosty-the-snowman/tuba1-2.jpg"
+          "music/x-frosty-the-snowman/tuba1-1.jpg?v=0f4c2795",
+          "music/x-frosty-the-snowman/tuba1-2.jpg?v=c364142c"
         ],
         "euph2": [
-          "music/x-frosty-the-snowman/euph2-1.jpg",
-          "music/x-frosty-the-snowman/euph2-2.jpg"
+          "music/x-frosty-the-snowman/euph2-1.jpg?v=85029760",
+          "music/x-frosty-the-snowman/euph2-2.jpg?v=d1c64b1f"
         ]
       },
       "fingerings": [
@@ -216,13 +216,13 @@
       "title": "White Christmas",
       "pages": {
         "tuba1": [
-          "music/x-white-christmas/tuba1.jpg"
+          "music/x-white-christmas/tuba1.jpg?v=0e726819"
         ],
         "tuba2": [
-          "music/x-white-christmas/tuba2.jpg"
+          "music/x-white-christmas/tuba2.jpg?v=0c6a4e71"
         ],
         "euph2": [
-          "music/x-white-christmas/euph2.jpg"
+          "music/x-white-christmas/euph2.jpg?v=b8e25eec"
         ]
       },
       "fingerings": [
@@ -234,13 +234,13 @@
       "title": "Christmas Time Is Here",
       "pages": {
         "tuba2": [
-          "music/x-christmas-time-is-here/tuba2.jpg"
+          "music/x-christmas-time-is-here/tuba2.jpg?v=46d635d8"
         ],
         "euph2": [
-          "music/x-christmas-time-is-here/euph2.jpg"
+          "music/x-christmas-time-is-here/euph2.jpg?v=f15311e4"
         ],
         "euph1": [
-          "music/x-christmas-time-is-here/euph2.jpg"
+          "music/x-christmas-time-is-here/euph2.jpg?v=f15311e4"
         ]
       },
       "fingerings": [
@@ -253,7 +253,7 @@
       "title": "It's Beginning to Look a Lot Like Christmas",
       "pages": {
         "tuba1": [
-          "music/x-beginning-to-look-like-christmas/tuba1.jpg"
+          "music/x-beginning-to-look-like-christmas/tuba1.jpg?v=11c96bde"
         ]
       }
     },
@@ -262,13 +262,13 @@
       "title": "Silver Bells",
       "pages": {
         "tuba1": [
-          "music/x-silver-bells/tuba1.jpg"
+          "music/x-silver-bells/tuba1.jpg?v=78dd7fa2"
         ],
         "euph2": [
-          "music/x-silver-bells/euph2.jpg"
+          "music/x-silver-bells/euph2.jpg?v=35153ef8"
         ],
         "tuba2": [
-          "music/x-silver-bells/tuba2.jpg"
+          "music/x-silver-bells/tuba2.jpg?v=aeec18ee"
         ]
       },
       "fingerings": [
@@ -280,13 +280,13 @@
       "title": "Rudolph the Red-Nosed Reindeer",
       "pages": {
         "tuba1": [
-          "music/x-rudolph/tuba1.jpg"
+          "music/x-rudolph/tuba1.jpg?v=49a4eae8"
         ],
         "euph2": [
-          "music/x-rudolph/euph2.jpg"
+          "music/x-rudolph/euph2.jpg?v=e339ad4c"
         ],
         "tuba2": [
-          "music/x-rudolph/tuba2.jpg"
+          "music/x-rudolph/tuba2.jpg?v=1e3cc566"
         ]
       },
       "fingerings": [
@@ -298,7 +298,7 @@
       "title": "Feliz Navidad",
       "pages": {
         "tuba1": [
-          "music/x-feliz-navidad/tuba1.jpg"
+          "music/x-feliz-navidad/tuba1.jpg?v=99f7cdd1"
         ]
       }
     },
@@ -307,10 +307,10 @@
       "title": "We Wish You a Merry Christmas",
       "pages": {
         "tuba2": [
-          "music/x-we-wish-you-a-merry-christmas/tuba2.jpg"
+          "music/x-we-wish-you-a-merry-christmas/tuba2.jpg?v=96d60fbf"
         ],
         "euph2": [
-          "music/x-we-wish-you-a-merry-christmas/euph2.jpg"
+          "music/x-we-wish-you-a-merry-christmas/euph2.jpg?v=16cf06f8"
         ]
       },
       "fingerings": [
@@ -325,7 +325,7 @@
       ],
       "pages": {
         "original": [
-          "music/16-while-shepherds/original.jpg"
+          "music/16-while-shepherds/original.jpg?v=3a56877a"
         ]
       }
     },
@@ -337,8 +337,8 @@
       ],
       "pages": {
         "original": [
-          "music/27-greensleeves/original-1.jpg",
-          "music/27-greensleeves/original-2.jpg"
+          "music/27-greensleeves/original-1.jpg?v=a08262d6",
+          "music/27-greensleeves/original-2.jpg?v=1fb6d871"
         ]
       }
     },
@@ -348,10 +348,10 @@
       "note": "Shared with permission from Rabbi Doug Weber",
       "pages": {
         "tuba1": [
-          "music/x-who-can-retell/tuba1.jpg"
+          "music/x-who-can-retell/tuba1.jpg?v=a220fb73"
         ],
         "tuba2": [
-          "music/x-who-can-retell/tuba2.jpg"
+          "music/x-who-can-retell/tuba2.jpg?v=5107f101"
         ]
       }
     }

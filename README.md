@@ -48,6 +48,8 @@ Fingerings aren't drawn into the photos. They live in `fingerings.json` and are 
 
 There's one entry per page, in the same order as that part's images. `x`/`y` are pixels in the page image, `yBelow` is the top of the number when it sits under the staff, and `yAbove` is its baseline when it sits over the chord. To fix a wrong fingering, change its text.
 
+After replacing or editing a photo, run `python3 tools/version_images.py` so phones download the new copy.
+
 ## Publishing
 
 Settings → Pages → Deploy from a branch → `main` / root.

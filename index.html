@@ -350,12 +350,14 @@ function openViewer(listId, i){
   }else{
     const s = songMap[it.song];
     const own = s.pages[part] || [];
-    const anyPart = (lib.parts.map(p => s.pages[p.id]).find(a => a && a.length)) || [];
-    const imgs = own.length ? own : ((s.pages.original || []).length ? s.pages.original : anyPart);
+    const FALLBACK = {euph1:['euph2','tuba1','tuba2'], euph2:['euph1','tuba1','tuba2'], tuba1:['tuba2','euph2','euph1'], tuba2:['tuba1','euph2','euph1']};
+    const order = (FALLBACK[part] || []).concat(lib.parts.map(p => p.id));
+    const altId = order.find(id => id !== part && (s.pages[id] || []).length);
+    const hasScore = (s.pages.original || []).length > 0;
+    const imgs = own.length ? own : hasScore ? s.pages.original : (altId ? s.pages[altId] : []);
     const n = seq.slice(0, i + 1).filter(x => x.song).length;
     $('vtitle').textContent = `${n}. ${s.title}`;
-    const hasParts = lib.parts.some(p => (s.pages[p.id] || []).length && !(s.fingerings || []).includes(p.id));
-    $('vnote').textContent = own.length || !hasParts ? '' : `No ${partLabel(part)} page for this song yet. Showing another part.`;
+    $('vnote').textContent = own.length || hasScore || !altId ? '' : `No ${partLabel(part)} page for this song yet. Showing the ${partLabel(altId)} part.`;
     const marks = (fing[s.id] || {})[part];
     imgs.forEach((src, k) => {
       const wrap = document.createElement('div'); wrap.className = 'pg';

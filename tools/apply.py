@@ -5,14 +5,14 @@ from annot import FING, midi
 from export import above_y
 import edits
 SITE={'ctih':('christmas-time-is-here',0),'home':('home-for-the-holidays',0),'santaB':('here-comes-santa-claus',0),
- 'white':('white-christmas',0),'silver':('silver-bells',0),'frosty':('frosty-the-snowman',0),'rudolph':('rudolph',0),'wewish':('we-wish-you-a-merry-christmas',0),'shep':('while-shepherds',0)}
+ 'white':('white-christmas',0),'silver':('silver-bells',0),'frosty':('frosty-the-snowman',0),'rudolph':('rudolph',0),'wewish':('we-wish-you-a-merry-christmas',0),'shep':('while-shepherds',0),'gs1':('greensleeves',0),'gs2':('greensleeves',1)}
 def notes_for(n):
     det=json.load(open(f'/home/claude/b4/{n}.json')); E=edits.E.get(n,{}); H=getattr(edits,'H',{}).get(n,{})
     out={}
     for s in det:
         si=s['staff']
         if si in H: out[si]=(s['x0'],list(H[si])); continue
-        if n=='shep': continue  # tuba staves of the score
+        if H: continue  # hand-transcribed songs: skip other staves
         e=E.get(si,{}); lst=[]
         for i,(x,p,y,t) in enumerate(s['notes']):
             if i in e.get('drop',[]): continue
@@ -38,6 +38,6 @@ def build(n):
 if __name__=='__main__':
     F=json.load(open('/home/claude/site/fingerings.json'))
     for n in sys.argv[1:]:
-        sid,_=SITE[n]; p=build(n); F[sid]={'euph2':[p]}
+        sid,pi=SITE[n]; p=build(n); F.setdefault(sid,{}).setdefault('euph2',[]); L=F[sid]['euph2']; L+= [None]*(pi+1-len(L)); L[pi]=p
         print(n,sid,len(p['marks']),p['w'],p['h'])
     json.dump(F,open('/home/claude/site/fingerings.json','w'),separators=(',',':'))

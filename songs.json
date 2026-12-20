@@ -317,6 +317,19 @@
           "music/16-while-shepherds/original.jpg"
         ]
       }
+    },
+    {
+      "id": "greensleeves",
+      "title": "Greensleeves",
+      "fingerings": [
+        "euph2"
+      ],
+      "pages": {
+        "original": [
+          "music/27-greensleeves/original-1.jpg",
+          "music/27-greensleeves/original-2.jpg"
+        ]
+      }
     }
   ],
   "setlists": [
@@ -379,7 +392,7 @@
           "song": "rudolph"
         },
         {
-          "note": "Greensleeves (book p. 27)\nMusic not on the site yet. Use the large book."
+          "song": "greensleeves"
         },
         {
           "song": "jingle-bells"
